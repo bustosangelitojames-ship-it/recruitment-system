@@ -1,0 +1,91 @@
+import Link from 'next/link';
+import { Anchor, Shield, ArrowLeft } from 'lucide-react';
+import { getRecruitmentSettings, isSupabaseConfigured } from '@/lib/db';
+import { createAdminClient } from '@/lib/supabase/admin';
+import { INITIAL_PROVINCES, INITIAL_SKILLS } from '@/lib/mock-data';
+import ApplicationForm from './ApplicationForm';
+import { LookupProvince, LookupSkill } from '@/types';
+
+export const metadata = {
+  title: 'Apply Online | Navy Reserve Recruitment System',
+  description: 'Submit your online application for the Philippine Navy Reserve Force.',
+};
+
+export default async function ApplyPage() {
+  const settings = await getRecruitmentSettings();
+
+  let provinces: LookupProvince[] = INITIAL_PROVINCES;
+  let skills: LookupSkill[] = INITIAL_SKILLS;
+
+  if (isSupabaseConfigured()) {
+    try {
+      const supabase = createAdminClient();
+      const [provRes, skillRes] = await Promise.all([
+        supabase.from('lookup_provinces').select('*').order('name'),
+        supabase.from('lookup_skills').select('*').order('name'),
+      ]);
+      if (provRes.data && provRes.data.length > 0) provinces = provRes.data;
+      if (skillRes.data && skillRes.data.length > 0) skills = skillRes.data;
+    } catch {
+      // Fallback to initial constants
+    }
+  }
+
+  return (
+    <div className="min-h-screen flex flex-col bg-slate-50">
+      {/* Header */}
+      <header className="bg-navy-900 border-b-2 border-gold-500 text-white sticky top-0 z-50 shadow-md">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+          <div className="flex items-center space-x-3">
+            <Link href="/" className="flex items-center space-x-3 group">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-navy-800 border-2 border-gold-400 flex items-center justify-center shadow-inner group-hover:rotate-12 transition-transform">
+                <Anchor className="w-5 h-5 sm:w-6 sm:h-6 text-gold-400" />
+              </div>
+              <div>
+                <div className="text-[10px] sm:text-xs uppercase tracking-widest text-gold-400 font-semibold">
+                  Philippine Navy Reserve Force
+                </div>
+                <h1 className="text-sm sm:text-lg font-bold text-white tracking-tight">
+                  Online Recruitment Portal
+                </h1>
+              </div>
+            </Link>
+          </div>
+
+          <div className="flex items-center space-x-2 sm:space-x-4">
+            <Link
+              href="/track"
+              className="text-xs text-slate-200 hover:text-white px-3 py-1.5 rounded border border-navy-700 hover:border-gold-400/50 transition-colors"
+            >
+              Track Application
+            </Link>
+            <Link
+              href="/"
+              className="inline-flex items-center text-xs text-gold-400 hover:text-gold-300 font-medium"
+            >
+              <ArrowLeft className="w-3.5 h-3.5 mr-1" /> Home
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Body */}
+      <main className="flex-1 px-4 sm:px-6 lg:px-8 py-6">
+        <ApplicationForm
+          provinces={provinces}
+          skills={skills}
+          isOpen={settings.is_open}
+          announcement={settings.announcement}
+        />
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-slate-100 border-t border-slate-200 py-6 px-4 text-center text-xs text-slate-500">
+        <p>Republic of the Philippines • Armed Forces of the Philippines • Philippine Navy Reserve Force</p>
+        <p className="mt-1 text-[11px] text-slate-400">
+          Compliant with Republic Act No. 10173 (Data Privacy Act of 2012).
+        </p>
+      </footer>
+    </div>
+  );
+}
