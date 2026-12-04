@@ -220,7 +220,7 @@ export default function LoginPage() {
           <BrandLogo className="h-12 w-12 rounded-full border-2 border-gold-500 bg-white shadow" />
         </Link>
         <div className="text-xs uppercase tracking-widest text-navy-800 font-bold">
-          Armed Forces of the Philippines
+          122nd Naval Combat Support Squadron Reserve
         </div>
         <h2 className="text-xl sm:text-2xl font-black text-navy-900 tracking-tight px-2">
           Navy Reserve Recruitment Tracker
