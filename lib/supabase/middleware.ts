@@ -14,7 +14,8 @@ export async function updateSession(request: NextRequest) {
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   // In demo / preview mode without live Supabase envs, check local demo session cookie
-  const isDemo = !supabaseUrl || supabaseUrl.includes('placeholder');
+  const hasSupabaseUrl = Boolean(supabaseUrl && !supabaseUrl.includes('placeholder'));
+  const isDemo = !hasSupabaseUrl && process.env.NODE_ENV !== 'production';
   const demoRole = request.cookies.get('nrr_demo_role')?.value;
 
   const pathname = request.nextUrl.pathname;
@@ -22,6 +23,7 @@ export async function updateSession(request: NextRequest) {
     pathname.startsWith('/apply') ||
     pathname.startsWith('/track') ||
     pathname.startsWith('/login') ||
+    pathname.startsWith('/auth/reset-password') ||
     pathname.startsWith('/api/public') ||
     pathname === '/';
 
@@ -41,8 +43,18 @@ export async function updateSession(request: NextRequest) {
     return response;
   }
 
+  if (!hasSupabaseUrl || !supabaseAnonKey || supabaseAnonKey.includes('placeholder')) {
+    if (!isPublicRoute) {
+      const url = request.nextUrl.clone();
+      url.pathname = '/login';
+      url.searchParams.set('redirectTo', pathname);
+      return NextResponse.redirect(url);
+    }
+    return response;
+  }
+
   // Supabase Auth session refresh
-  const supabase = createServerClient(supabaseUrl, supabaseAnonKey!, {
+  const supabase = createServerClient(supabaseUrl!, supabaseAnonKey, {
     cookies: {
       get(name: string) {
         return request.cookies.get(name)?.value;
@@ -79,22 +91,30 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  // If logged in and on /login, redirect to /dashboard
-  if (user && pathname === '/login') {
-    const url = request.nextUrl.clone();
-    url.pathname = '/dashboard';
-    return NextResponse.redirect(url);
-  }
-
-  // Check role for /settings if logged in
-  if (user && pathname.startsWith('/settings')) {
+  if (user && (pathname === '/login' || !isPublicRoute)) {
     const { data: profile } = await supabase
       .from('profiles')
       .select('role')
       .eq('id', user.id)
-      .single();
+      .maybeSingle();
 
-    if (profile?.role !== 'admin') {
+    const hasStaffRole =
+      profile && ['admin', 'recruiter', 'panel_member', 'viewer'].includes(profile.role);
+
+    if (pathname === '/login' && hasStaffRole) {
+      const url = request.nextUrl.clone();
+      url.pathname = '/dashboard';
+      return NextResponse.redirect(url);
+    }
+
+    if (!isPublicRoute && !hasStaffRole) {
+      const url = request.nextUrl.clone();
+      url.pathname = '/login';
+      url.searchParams.set('error', 'staff_profile_required');
+      return NextResponse.redirect(url);
+    }
+
+    if (pathname.startsWith('/settings') && profile?.role !== 'admin') {
       const url = request.nextUrl.clone();
       url.pathname = '/dashboard';
       return NextResponse.redirect(url);

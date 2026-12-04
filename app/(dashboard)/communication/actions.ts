@@ -1,10 +1,10 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { cookies } from 'next/headers';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { isSupabaseConfigured, getMemoryStore } from '@/lib/db';
-import { CommunicationLog, Applicant, UserRole } from '@/types';
+import { CommunicationLog, Applicant } from '@/types';
+import { getCurrentStaffRole } from '@/lib/auth';
 
 // Persistent in-memory communication logs for preview
 const memoryCommLogs: (CommunicationLog & { applicant?: Applicant })[] = [
@@ -44,6 +44,8 @@ const memoryCommLogs: (CommunicationLog & { applicant?: Applicant })[] = [
 ];
 
 export async function fetchCommunicationData() {
+  if (!(await getCurrentStaffRole())) throw new Error('Authentication required.');
+
   if (isSupabaseConfigured()) {
     try {
       const supabase = createAdminClient();
@@ -92,10 +94,9 @@ export async function addCommunicationLogAction({
   followUpDate?: string;
   notes?: string;
 }) {
-  const cookieStore = cookies();
-  const currentRole = (cookieStore.get('nrr_demo_role')?.value as UserRole) || 'recruiter';
+  const currentRole = await getCurrentStaffRole();
 
-  if (currentRole !== 'admin' && currentRole !== 'recruiter') {
+  if (!currentRole || (currentRole !== 'admin' && currentRole !== 'recruiter')) {
     return { error: 'Access denied: Insufficient permissions to add communication log.' };
   }
 

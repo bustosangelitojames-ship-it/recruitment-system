@@ -1,14 +1,16 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { cookies } from 'next/headers';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { isSupabaseConfigured, getMemoryStore, checkDuplicateApplicant, createApplicantRecord } from '@/lib/db';
-import { Application, UserRole, AvailabilityOption } from '@/types';
+import { Application, AvailabilityOption } from '@/types';
 import { getSignedFileUrl } from '@/lib/storage';
 import { hashIp } from '@/lib/security';
+import { getCurrentStaffRole } from '@/lib/auth';
 
 export async function fetchRawApplications(): Promise<Application[]> {
+  if (!(await getCurrentStaffRole())) throw new Error('Authentication required.');
+
   if (isSupabaseConfigured()) {
     try {
       const supabase = createAdminClient();
@@ -77,8 +79,7 @@ export async function fetchRawApplications(): Promise<Application[]> {
 }
 
 export async function importLegacyGoogleFormsCSV(csvString: string) {
-  const cookieStore = cookies();
-  const currentRole = (cookieStore.get('nrr_demo_role')?.value as UserRole) || 'admin';
+  const currentRole = await getCurrentStaffRole();
 
   if (currentRole !== 'admin') {
     return { error: 'Access denied: Only Admins can import legacy applications.' };

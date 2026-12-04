@@ -1,13 +1,12 @@
-import { notFound } from 'next/navigation';
-import { cookies } from 'next/headers';
+import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
-import { UserRole } from '@/types';
 import { fetchApplicantById } from '../actions';
 import ApplicantDetailClient from './ApplicantDetailClient';
 import { INITIAL_PERSONNEL } from '@/lib/mock-data';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { isSupabaseConfigured } from '@/lib/db';
+import { getCurrentStaffRole } from '@/lib/auth';
 
 export const metadata = {
   title: 'Applicant Details | Navy Reserve Recruitment Tracker',
@@ -18,8 +17,8 @@ export default async function ApplicantDetailPage({
 }: {
   params: { id: string };
 }) {
-  const cookieStore = cookies();
-  const currentRole = (cookieStore.get('nrr_demo_role')?.value as UserRole) || 'admin';
+  const currentRole = await getCurrentStaffRole();
+  if (!currentRole) redirect('/login');
 
   const data = await fetchApplicantById(params.id);
   if (!data) {

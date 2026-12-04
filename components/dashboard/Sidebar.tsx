@@ -4,7 +4,6 @@ import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
-  Anchor,
   LayoutDashboard,
   Users,
   CheckSquare,
@@ -18,6 +17,7 @@ import {
 } from 'lucide-react';
 import { UserRole } from '@/types';
 import { logoutStaff } from '@/app/login/actions';
+import BrandLogo from '@/components/BrandLogo';
 
 interface SidebarProps {
   currentRole: UserRole;
@@ -61,9 +61,7 @@ export default function Sidebar({
       {/* Brand Header */}
       <div className="h-16 flex items-center justify-between px-5 border-b border-navy-800/80 bg-navy-900">
         <Link href="/dashboard" className="flex items-center space-x-3">
-          <div className="w-9 h-9 rounded-full bg-navy-800 border-2 border-gold-400 flex items-center justify-center shadow">
-            <Anchor className="w-5 h-5 text-gold-400" />
-          </div>
+          <BrandLogo className="h-9 w-9 rounded-full border-2 border-gold-400 bg-white shadow" />
           <div>
             <div className="text-[10px] uppercase tracking-widest text-gold-400 font-bold leading-none">
               Navy Reserve
@@ -138,7 +136,7 @@ export default function Sidebar({
       {/* Bottom User & Logout Bar */}
       <div className="p-4 border-t border-navy-800/80 bg-navy-900/60">
         <div className="text-[11px] text-slate-400 mb-2 truncate">
-          Armed Forces of the Philippines
+          122nd Naval Combat Support Squadron Reserve
         </div>
         <button
           onClick={handleLogout}

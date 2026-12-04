@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Anchor, Shield, FileCheck, Users, Award, ArrowRight, CheckCircle2, ChevronRight, Lock } from 'lucide-react';
+import BrandLogo from '@/components/BrandLogo';
 
 export default function HomePage() {
   return (
@@ -8,9 +9,7 @@ export default function HomePage() {
       <header className="bg-navy-900 border-b-2 border-gold-500 text-white sticky top-0 z-50 shadow-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
           <div className="flex items-center space-x-3.5">
-            <div className="w-12 h-12 rounded-full bg-navy-800 border-2 border-gold-400 flex items-center justify-center shadow-inner">
-              <Anchor className="w-6 h-6 text-gold-400" />
-            </div>
+            <BrandLogo className="h-12 w-12 rounded-full border-2 border-gold-400 bg-white shadow-inner" />
             <div>
               <div className="text-xs uppercase tracking-widest text-gold-400 font-semibold">
                 Armed Forces of the Philippines

@@ -42,9 +42,16 @@ export async function getRecruitmentSettings(): Promise<RecruitmentSettings> {
         .eq('id', 1)
         .single();
       if (!error && data) return data as RecruitmentSettings;
+      if (process.env.NODE_ENV === 'production') {
+        throw new Error(error?.message || 'Recruitment settings are unavailable.');
+      }
     } catch {
+      if (process.env.NODE_ENV === 'production') throw new Error('Unable to connect to Supabase.');
       // Fall through to memoryStore
     }
+  }
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('Supabase is not configured for production submissions.');
   }
   return memoryStore.settings;
 }
@@ -94,9 +101,13 @@ export async function checkDuplicateApplicant(
 
       if (data) return data as Applicant;
       return null;
-    } catch {
+    } catch (error) {
+      if (process.env.NODE_ENV === 'production') throw error;
       // Fall through to memory store
     }
+  }
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('Supabase is not configured for production submissions.');
   }
 
   const found = memoryStore.applicants.find(
@@ -130,6 +141,9 @@ export async function createApplicantRecord({
       const { data: refNumData, error: refError } = await supabase.rpc(
         'generate_applicant_number'
       );
+      if ((refError || !refNumData) && process.env.NODE_ENV === 'production') {
+        throw new Error(refError?.message || 'Failed to generate an applicant number.');
+      }
       const referenceNumber =
         refError || !refNumData
           ? `NRR-${currentYear}-${String(Math.floor(Math.random() * 9000) + 1000)}`
@@ -168,6 +182,15 @@ export async function createApplicantRecord({
         })
         .select()
         .single();
+
+      if (rawError || !appSnapshot) {
+        const { error: rollbackError } = await supabase
+          .from('applicants')
+          .delete()
+          .eq('id', applicant.id);
+        if (rollbackError) console.error('Failed to roll back applicant after snapshot error:', rollbackError.message);
+        throw new Error(rawError?.message || 'Failed to save the application snapshot.');
+      }
 
       // 3. Upload and save files if provided
       if (files && files.length > 0 && appSnapshot) {
@@ -208,8 +231,12 @@ export async function createApplicantRecord({
 
       return { applicant: applicant as Applicant, referenceNumber };
     } catch (e: any) {
+      if (process.env.NODE_ENV === 'production') throw e;
       console.warn('Supabase insert failed, falling back to local memory store:', e.message);
     }
+  }
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('Supabase is not configured for production submissions.');
   }
 
   // Memory store fallback

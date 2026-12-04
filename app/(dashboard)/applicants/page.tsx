@@ -1,5 +1,4 @@
-import { cookies } from 'next/headers';
-import { UserRole } from '@/types';
+import { redirect } from 'next/navigation';
 import { fetchApplicants } from './actions';
 import ApplicantsClient from './ApplicantsClient';
 import {
@@ -9,14 +8,15 @@ import {
 } from '@/lib/mock-data';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { isSupabaseConfigured } from '@/lib/db';
+import { getCurrentStaffRole } from '@/lib/auth';
 
 export const metadata = {
   title: 'Applicants Registry | Navy Reserve Recruitment Tracker',
 };
 
 export default async function ApplicantsPage() {
-  const cookieStore = cookies();
-  const currentRole = (cookieStore.get('nrr_demo_role')?.value as UserRole) || 'admin';
+  const currentRole = await getCurrentStaffRole();
+  if (!currentRole) redirect('/login');
 
   const applicants = await fetchApplicants();
 

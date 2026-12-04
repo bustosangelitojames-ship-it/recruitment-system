@@ -3,10 +3,11 @@
 import React, { useState, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Anchor, Shield, AlertCircle, ArrowRight } from 'lucide-react';
-import { loginStaff, setDemoRole } from './actions';
+import { Shield, AlertCircle, ArrowRight } from 'lucide-react';
+import { loginStaff, sendPasswordRecovery, setDemoRole } from './actions';
+import BrandLogo from '@/components/BrandLogo';
 
-function LoginFormContent() {
+function LoginFormContent({ showDemoAccess }: { showDemoAccess: boolean }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirectTo = searchParams.get('redirectTo') || '/dashboard';
@@ -14,6 +15,7 @@ function LoginFormContent() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [recoveryMessage, setRecoveryMessage] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -39,10 +41,33 @@ function LoginFormContent() {
     setIsLoading(true);
     setError(null);
     try {
-      await setDemoRole(role);
+      const result = await setDemoRole(role);
+      if (result.error) {
+        setError(result.error);
+        return;
+      }
       router.push(redirectTo);
     } catch {
       setError('Failed to switch demo role.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handlePasswordRecovery = async () => {
+    setError(null);
+    setRecoveryMessage(null);
+    setIsLoading(true);
+
+    try {
+      const result = await sendPasswordRecovery(email);
+      if (result.error) {
+        setError(result.error);
+      } else {
+        setRecoveryMessage('If an account exists for this address, a password reset link has been sent.');
+      }
+    } catch {
+      setError('Unable to request a password reset right now. Please try again.');
     } finally {
       setIsLoading(false);
     }
@@ -95,7 +120,23 @@ function LoginFormContent() {
         </button>
       </form>
 
-      {/* Quick Demo Access Bar */}
+      <div className="mt-3 text-right">
+        <button
+          type="button"
+          onClick={handlePasswordRecovery}
+          disabled={isLoading}
+          className="text-xs font-semibold text-navy-800 hover:underline disabled:opacity-50"
+        >
+          Forgot password?
+        </button>
+      </div>
+      {recoveryMessage && (
+        <p role="status" className="mt-3 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800">
+          {recoveryMessage}
+        </p>
+      )}
+
+      {showDemoAccess && (
       <div className="mt-6 pt-6 border-t border-slate-200">
         <div className="flex items-center justify-between mb-3">
           <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1">
@@ -155,6 +196,7 @@ function LoginFormContent() {
           </button>
         </div>
       </div>
+      )}
 
       <div className="mt-6 text-center text-xs text-slate-500">
         <Link href="/" className="font-medium text-navy-800 hover:underline">
@@ -166,13 +208,16 @@ function LoginFormContent() {
 }
 
 export default function LoginPage() {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const showDemoAccess =
+    process.env.NODE_ENV !== 'production' &&
+    (!supabaseUrl || supabaseUrl.includes('placeholder'));
+
   return (
     <div className="min-h-screen flex flex-col justify-center py-12 sm:px-6 lg:px-8 bg-slate-100">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
         <Link href="/" className="inline-flex items-center space-x-2.5 mb-3 group">
-          <div className="w-12 h-12 rounded-full bg-navy-900 border-2 border-gold-500 flex items-center justify-center shadow">
-            <Anchor className="w-6 h-6 text-gold-400 group-hover:rotate-12 transition-transform" />
-          </div>
+          <BrandLogo className="h-12 w-12 rounded-full border-2 border-gold-500 bg-white shadow" />
         </Link>
         <div className="text-xs uppercase tracking-widest text-navy-800 font-bold">
           Armed Forces of the Philippines
@@ -187,7 +232,7 @@ export default function LoginPage() {
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md px-4">
         <Suspense fallback={<div className="bg-white p-8 rounded-xl shadow text-center text-sm text-slate-500">Loading portal...</div>}>
-          <LoginFormContent />
+          <LoginFormContent showDemoAccess={showDemoAccess} />
         </Suspense>
       </div>
     </div>

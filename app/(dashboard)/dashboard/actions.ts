@@ -4,6 +4,7 @@ import { createAdminClient } from '@/lib/supabase/admin';
 import { isSupabaseConfigured, getMemoryStore } from '@/lib/db';
 import { Applicant } from '@/types';
 import { INITIAL_LOOKUP_STATUSES } from '@/lib/mock-data';
+import { getCurrentStaffRole } from '@/lib/auth';
 
 export interface DashboardMetrics {
   totalApplicants: number;
@@ -23,6 +24,8 @@ export interface DashboardMetrics {
 }
 
 export async function fetchDashboardMetrics(): Promise<DashboardMetrics> {
+  if (!(await getCurrentStaffRole())) throw new Error('Authentication required.');
+
   let applicants: Applicant[] = [];
 
   if (isSupabaseConfigured()) {

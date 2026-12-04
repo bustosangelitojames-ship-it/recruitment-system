@@ -142,19 +142,31 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 When setting up your live Supabase project:
 
-1. **Run the Database Migration**:
-   - Open your Supabase Dashboard ➔ **SQL Editor**.
-   - Copy and execute the contents of [`supabase/migrations/20261124000000_init_recruitment_system.sql`](file:///Users/angelitojamesbustos/Downloads/RecruitmentSystem/supabase/migrations/20261124000000_init_recruitment_system.sql).
-   - This creates all 12 tables, indexes, updated-at triggers, the concurrency-safe `generate_applicant_number()` procedure, the private `applicant-documents` storage bucket, and strict Row Level Security (RLS) policies.
+1. **Link and migrate** from the repository root:
+   ```bash
+   supabase login
+   supabase link --project-ref <your-project-ref>
+   supabase db push --include-seed
+   ```
+   Review `supabase/seed.sql` before applying it; its personnel entries are sample data and should be replaced with approved staff records before launch. The migration creates the schema, indexes, triggers, applicant-number function, private storage bucket, and RLS policies.
 
-2. **Run the Seed Data**:
-   - In the **SQL Editor**, copy and execute [`supabase/seed.sql`](file:///Users/angelitojamesbustos/Downloads/RecruitmentSystem/supabase/seed.sql).
-   - This seeds the 13 recruitment statuses in order, all Philippine provinces/regions, skill categories, screening criteria, and initial recruitment settings.
+2. **Create the first staff account**:
+   - In Supabase Dashboard, create the staff user under **Authentication → Users** and copy that user's UUID.
+   - In the **SQL Editor**, add the initial administrator profile (replace the values):
+     ```sql
+     INSERT INTO public.profiles (id, full_name, role)
+     VALUES ('<auth-user-uuid>', '<staff-full-name>', 'admin');
+     ```
+   - Other staff accounts must also have a row in `public.profiles`. New or unauthorized accounts are denied access until an administrator assigns their role.
 
-3. **Storage Bucket & Security**:
+3. **Configure application secrets** in `.env.local` or your hosting provider:
+   - Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` from the project API settings.
+   - Set `SUPABASE_SERVICE_ROLE_KEY` only in server-side environment variables. Never expose or commit it.
+
+4. **Storage Bucket & Security**:
    - The storage bucket `applicant-documents` is created as **private**.
    - Public anonymous access is disabled by RLS.
-   - Files are uploaded strictly by server actions using the service role key and served to authenticated staff members exclusively via short-lived signed URLs.
+   - Files are uploaded by server actions using the service role key and served to authenticated staff members via short-lived signed URLs.
 
 ---
 

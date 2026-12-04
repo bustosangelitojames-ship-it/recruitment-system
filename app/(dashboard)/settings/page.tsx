@@ -1,16 +1,15 @@
-import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { UserRole } from '@/types';
 import { fetchSettingsData } from './actions';
 import SettingsClient from './SettingsClient';
+import { getCurrentStaffRole } from '@/lib/auth';
 
 export const metadata = {
   title: 'Settings & QR Code | Navy Reserve Recruitment Tracker',
 };
 
 export default async function SettingsPage() {
-  const cookieStore = cookies();
-  const currentRole = (cookieStore.get('nrr_demo_role')?.value as UserRole) || 'admin';
+  const currentRole = await getCurrentStaffRole();
+  if (!currentRole) redirect('/login');
 
   if (currentRole !== 'admin') {
     redirect('/dashboard');

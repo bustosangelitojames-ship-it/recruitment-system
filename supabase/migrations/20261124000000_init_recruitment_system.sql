@@ -2,8 +2,6 @@
 -- Supports Philippine Navy Reserve Recruitment Workflow
 
 -- Extensions
-CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
-
 -- 1. Profiles (Staff Accounts linked to Supabase auth.users)
 CREATE TABLE IF NOT EXISTS public.profiles (
     id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
@@ -38,7 +36,7 @@ CREATE TABLE IF NOT EXISTS public.lookup_skills (
 );
 
 CREATE TABLE IF NOT EXISTS public.lookup_personnel (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     name TEXT NOT NULL,
     rank_or_title TEXT,
     role TEXT NOT NULL,
@@ -93,7 +91,7 @@ $$;
 
 -- 5. Applicants Master Table
 CREATE TABLE IF NOT EXISTS public.applicants (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     applicant_number TEXT UNIQUE NOT NULL,
     date_applied TIMESTAMPTZ DEFAULT NOW() NOT NULL,
     full_name TEXT NOT NULL,
@@ -126,7 +124,7 @@ CREATE INDEX IF NOT EXISTS idx_applicants_reviewer ON public.applicants(assigned
 
 -- 6. Applications (Raw Submissions - Immutable Snapshot)
 CREATE TABLE IF NOT EXISTS public.applications (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     submitted_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
     raw_data JSONB NOT NULL,
     consent_given BOOLEAN DEFAULT TRUE NOT NULL,
@@ -139,7 +137,7 @@ CREATE INDEX IF NOT EXISTS idx_applications_applicant_id ON public.applications(
 
 -- 7. Application Files (Private Storage references)
 CREATE TABLE IF NOT EXISTS public.application_files (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     application_id UUID NOT NULL REFERENCES public.applications(id) ON DELETE CASCADE,
     storage_path TEXT NOT NULL,
     file_name TEXT NOT NULL,
@@ -152,7 +150,7 @@ CREATE INDEX IF NOT EXISTS idx_application_files_app_id ON public.application_fi
 
 -- 8. Screenings Module
 CREATE TABLE IF NOT EXISTS public.screenings (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     applicant_id UUID NOT NULL REFERENCES public.applicants(id) ON DELETE CASCADE,
     reviewer_id UUID REFERENCES public.profiles(id) ON DELETE SET NULL,
     eligibility_checklist JSONB DEFAULT '{}'::JSONB NOT NULL,
@@ -169,7 +167,7 @@ CREATE INDEX IF NOT EXISTS idx_screenings_applicant ON public.screenings(applica
 
 -- 9. Interviews & Final Screening Components
 CREATE TABLE IF NOT EXISTS public.interviews (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     applicant_id UUID NOT NULL REFERENCES public.applicants(id) ON DELETE CASCADE,
     stage TEXT NOT NULL CHECK (stage IN (
         'Initial', 'Second', 'Final',
@@ -190,7 +188,7 @@ CREATE INDEX IF NOT EXISTS idx_interviews_applicant ON public.interviews(applica
 CREATE INDEX IF NOT EXISTS idx_interviews_date ON public.interviews(date_time);
 
 CREATE TABLE IF NOT EXISTS public.interview_panel_members (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     interview_id UUID NOT NULL REFERENCES public.interviews(id) ON DELETE CASCADE,
     user_id UUID REFERENCES public.profiles(id) ON DELETE CASCADE,
     notes TEXT,
@@ -199,7 +197,7 @@ CREATE TABLE IF NOT EXISTS public.interview_panel_members (
 
 -- 10. Communication Logs
 CREATE TABLE IF NOT EXISTS public.communication_logs (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     applicant_id UUID NOT NULL REFERENCES public.applicants(id) ON DELETE CASCADE,
     date_time TIMESTAMPTZ DEFAULT NOW() NOT NULL,
     channel TEXT NOT NULL CHECK (channel IN ('Call', 'SMS', 'Email', 'Messenger')),
@@ -214,7 +212,7 @@ CREATE INDEX IF NOT EXISTS idx_comm_logs_applicant ON public.communication_logs(
 
 -- 11. Status History & Audit Log
 CREATE TABLE IF NOT EXISTS public.status_history (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     applicant_id UUID NOT NULL REFERENCES public.applicants(id) ON DELETE CASCADE,
     from_status TEXT NOT NULL,
     to_status TEXT NOT NULL,
@@ -226,7 +224,7 @@ CREATE TABLE IF NOT EXISTS public.status_history (
 CREATE INDEX IF NOT EXISTS idx_status_history_applicant ON public.status_history(applicant_id);
 
 CREATE TABLE IF NOT EXISTS public.audit_log (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     table_name TEXT NOT NULL,
     record_id UUID NOT NULL,
     action TEXT NOT NULL CHECK (action IN ('INSERT', 'UPDATE', 'DELETE')),
@@ -284,10 +282,10 @@ CREATE POLICY "Profiles readable by authenticated staff"
     TO authenticated
     USING (true);
 
-CREATE POLICY "Profiles editable by admin or self"
+CREATE POLICY "Profiles managed by admin"
     ON public.profiles FOR ALL
     TO authenticated
-    USING (id = auth.uid() OR public.get_auth_role() = 'admin');
+    USING (public.get_auth_role() = 'admin');
 
 -- Lookups & Settings: Readable by all authenticated staff; editable by admin
 CREATE POLICY "Lookups read by authenticated staff"

@@ -1,17 +1,17 @@
 import React from 'react';
-import { cookies } from 'next/headers';
-import { UserRole } from '@/types';
+import { redirect } from 'next/navigation';
 import DashboardShell from './DashboardShell';
 import { getMemoryStore, isSupabaseConfigured } from '@/lib/db';
 import { createAdminClient } from '@/lib/supabase/admin';
+import { getCurrentStaffRole } from '@/lib/auth';
 
 export default async function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const cookieStore = cookies();
-  const currentRole = (cookieStore.get('nrr_demo_role')?.value as UserRole) || 'admin';
+  const currentRole = await getCurrentStaffRole();
+  if (!currentRole) redirect('/login');
 
   let newCount = 0;
   if (isSupabaseConfigured()) {

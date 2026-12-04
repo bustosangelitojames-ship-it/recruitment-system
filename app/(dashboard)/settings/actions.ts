@@ -1,7 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { cookies, headers } from 'next/headers';
+import { headers } from 'next/headers';
 import { createAdminClient } from '@/lib/supabase/admin';
 import {
   isSupabaseConfigured,
@@ -18,6 +18,7 @@ import {
   Profile,
   UserRole,
 } from '@/types';
+import { getCurrentStaffRole } from '@/lib/auth';
 import {
   INITIAL_PROVINCES,
   INITIAL_SKILLS,
@@ -35,6 +36,8 @@ const memoryCustomCriteria = [...INITIAL_CRITERIA];
 const memoryProfiles = [...INITIAL_PROFILES];
 
 export async function fetchSettingsData() {
+  if ((await getCurrentStaffRole()) !== 'admin') throw new Error('Access denied.');
+
   const settings = await getRecruitmentSettings();
 
   // Determine App URL for QR Code
@@ -93,8 +96,7 @@ export async function updateRecruitmentCycleAction({
   closesAt?: string | null;
   announcement: string;
 }) {
-  const cookieStore = cookies();
-  const currentRole = (cookieStore.get('nrr_demo_role')?.value as UserRole) || 'admin';
+  const currentRole = await getCurrentStaffRole();
 
   if (currentRole !== 'admin') {
     return { error: 'Access denied: Only Admins can modify recruitment cycle settings.' };
@@ -123,8 +125,7 @@ export async function addLookupItemAction({
   type: 'province' | 'skill' | 'personnel' | 'criteria';
   data: any;
 }) {
-  const cookieStore = cookies();
-  const currentRole = (cookieStore.get('nrr_demo_role')?.value as UserRole) || 'admin';
+  const currentRole = await getCurrentStaffRole();
 
   if (currentRole !== 'admin') {
     return { error: 'Access denied: Admin required.' };
@@ -170,8 +171,7 @@ export async function addLookupItemAction({
 }
 
 export async function updateProfileRoleAction(userId: string, newRole: UserRole) {
-  const cookieStore = cookies();
-  const currentRole = (cookieStore.get('nrr_demo_role')?.value as UserRole) || 'admin';
+  const currentRole = await getCurrentStaffRole();
 
   if (currentRole !== 'admin') {
     return { error: 'Access denied: Only Admins can reassign user roles.' };

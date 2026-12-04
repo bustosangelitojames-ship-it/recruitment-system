@@ -3,9 +3,10 @@
 import React, { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { Anchor, Search, Shield, ArrowLeft, CheckCircle2, AlertCircle, Clock, Award, FileText } from 'lucide-react';
+import { Search, Shield, ArrowLeft, CheckCircle2, AlertCircle, Clock, Award, FileText } from 'lucide-react';
 import { trackApplicationAction, TrackingResult } from './actions';
 import { formatDate, getStatusColor } from '@/lib/utils';
+import BrandLogo from '@/components/BrandLogo';
 
 function TrackContent() {
   const searchParams = useSearchParams();
@@ -223,9 +224,7 @@ export default function TrackPage() {
       <header className="bg-navy-900 border-b-2 border-gold-500 text-white sticky top-0 z-50 shadow-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
           <Link href="/" className="flex items-center space-x-3 group">
-            <div className="w-10 h-10 rounded-full bg-navy-800 border-2 border-gold-400 flex items-center justify-center shadow-inner group-hover:rotate-12 transition-transform">
-              <Anchor className="w-5 h-5 text-gold-400" />
-            </div>
+            <BrandLogo className="h-10 w-10 rounded-full border-2 border-gold-400 bg-white shadow-inner" />
             <div>
               <div className="text-[10px] uppercase tracking-widest text-gold-400 font-semibold">
                 Philippine Navy Reserve Force

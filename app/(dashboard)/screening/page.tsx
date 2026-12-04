@@ -1,15 +1,15 @@
-import { cookies } from 'next/headers';
-import { UserRole } from '@/types';
+import { redirect } from 'next/navigation';
 import { fetchScreeningData } from './actions';
 import ScreeningClient from './ScreeningClient';
+import { getCurrentStaffRole } from '@/lib/auth';
 
 export const metadata = {
   title: 'Screening Module | Navy Reserve Recruitment Tracker',
 };
 
 export default async function ScreeningPage() {
-  const cookieStore = cookies();
-  const currentRole = (cookieStore.get('nrr_demo_role')?.value as UserRole) || 'admin';
+  const currentRole = await getCurrentStaffRole();
+  if (!currentRole) redirect('/login');
 
   const { queue, criteria } = await fetchScreeningData();
 

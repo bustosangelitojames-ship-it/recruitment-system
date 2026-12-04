@@ -1,11 +1,11 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { cookies } from 'next/headers';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { isSupabaseConfigured, getMemoryStore } from '@/lib/db';
-import { Interview, Applicant, LookupPersonnel, UserRole, InterviewStage, InterviewAttendance, InterviewResult } from '@/types';
+import { Interview, Applicant, LookupPersonnel, InterviewStage, InterviewAttendance, InterviewResult } from '@/types';
 import { INITIAL_PERSONNEL } from '@/lib/mock-data';
+import { getCurrentStaffRole } from '@/lib/auth';
 
 // Persistent in-memory interviews store for local preview
 const memoryInterviews: Interview[] = [
@@ -75,6 +75,8 @@ const memoryInterviews: Interview[] = [
 ];
 
 export async function fetchInterviewsData() {
+  if (!(await getCurrentStaffRole())) throw new Error('Authentication required.');
+
   if (isSupabaseConfigured()) {
     try {
       const supabase = createAdminClient();
@@ -127,10 +129,9 @@ export async function scheduleInterviewAction({
   notes?: string;
   nextStep?: string;
 }) {
-  const cookieStore = cookies();
-  const currentRole = (cookieStore.get('nrr_demo_role')?.value as UserRole) || 'recruiter';
+  const currentRole = await getCurrentStaffRole();
 
-  if (currentRole !== 'admin' && currentRole !== 'recruiter' && currentRole !== 'panel_member') {
+  if (!currentRole || (currentRole !== 'admin' && currentRole !== 'recruiter' && currentRole !== 'panel_member')) {
     return { error: 'Access denied: Insufficient permissions.' };
   }
 
@@ -267,10 +268,9 @@ export async function recordInterviewResultAction({
   nextStep?: string;
   failReason?: string;
 }) {
-  const cookieStore = cookies();
-  const currentRole = (cookieStore.get('nrr_demo_role')?.value as UserRole) || 'recruiter';
+  const currentRole = await getCurrentStaffRole();
 
-  if (currentRole !== 'admin' && currentRole !== 'recruiter' && currentRole !== 'panel_member') {
+  if (!currentRole || (currentRole !== 'admin' && currentRole !== 'recruiter' && currentRole !== 'panel_member')) {
     return { error: 'Access denied: Insufficient permissions.' };
   }
 

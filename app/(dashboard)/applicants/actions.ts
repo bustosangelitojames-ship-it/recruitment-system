@@ -1,11 +1,11 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { cookies } from 'next/headers';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { isSupabaseConfigured, getMemoryStore } from '@/lib/db';
-import { Applicant, StatusHistory, UserRole } from '@/types';
+import { Applicant, StatusHistory } from '@/types';
 import { INITIAL_LOOKUP_STATUSES } from '@/lib/mock-data';
+import { getCurrentStaffRole } from '@/lib/auth';
 
 export async function fetchApplicants({
   search,
@@ -20,6 +20,8 @@ export async function fetchApplicants({
   skill?: string;
   reviewer?: string;
 } = {}) {
+  if (!(await getCurrentStaffRole())) throw new Error('Authentication required.');
+
   if (isSupabaseConfigured()) {
     try {
       const supabase = createAdminClient();
@@ -90,6 +92,8 @@ export async function fetchApplicants({
 }
 
 export async function fetchApplicantById(id: string) {
+  if (!(await getCurrentStaffRole())) throw new Error('Authentication required.');
+
   if (isSupabaseConfigured()) {
     try {
       const supabase = createAdminClient();
@@ -187,11 +191,10 @@ export async function updateApplicantStatus({
   toStatus: string;
   reason?: string;
 }) {
-  const cookieStore = cookies();
-  const currentRole = (cookieStore.get('nrr_demo_role')?.value as UserRole) || 'recruiter';
+  const currentRole = await getCurrentStaffRole();
 
   // Role check: Admin and Recruiter only
-  if (currentRole !== 'admin' && currentRole !== 'recruiter') {
+  if (!currentRole || (currentRole !== 'admin' && currentRole !== 'recruiter')) {
     return { error: 'Access denied: You do not have permission to change applicant status.' };
   }
 
@@ -276,10 +279,9 @@ export async function updateApplicantField({
   field: 'assigned_reviewer_id' | 'next_action' | 'next_action_due_date' | 'remarks' | 'eligibility_status';
   value: any;
 }) {
-  const cookieStore = cookies();
-  const currentRole = (cookieStore.get('nrr_demo_role')?.value as UserRole) || 'recruiter';
+  const currentRole = await getCurrentStaffRole();
 
-  if (currentRole !== 'admin' && currentRole !== 'recruiter') {
+  if (!currentRole || (currentRole !== 'admin' && currentRole !== 'recruiter')) {
     return { error: 'Access denied: Insufficient permissions.' };
   }
 

@@ -1,13 +1,15 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { cookies } from 'next/headers';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { isSupabaseConfigured, getMemoryStore } from '@/lib/db';
-import { Applicant, Screening, LookupScreeningCriteria, UserRole } from '@/types';
+import { Applicant, Screening, LookupScreeningCriteria } from '@/types';
 import { INITIAL_CRITERIA } from '@/lib/mock-data';
+import { getCurrentStaffRole } from '@/lib/auth';
 
 export async function fetchScreeningData() {
+  if (!(await getCurrentStaffRole())) throw new Error('Authentication required.');
+
   if (isSupabaseConfigured()) {
     try {
       const supabase = createAdminClient();
@@ -79,10 +81,9 @@ export async function submitScreeningEvaluation({
   remarks: string;
   holdOrRejectReason?: string;
 }) {
-  const cookieStore = cookies();
-  const currentRole = (cookieStore.get('nrr_demo_role')?.value as UserRole) || 'recruiter';
+  const currentRole = await getCurrentStaffRole();
 
-  if (currentRole !== 'admin' && currentRole !== 'recruiter') {
+  if (!currentRole || (currentRole !== 'admin' && currentRole !== 'recruiter')) {
     return { error: 'Access denied: Only screeners and admins can record screening evaluations.' };
   }
 

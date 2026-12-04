@@ -1,10 +1,13 @@
 import Link from 'next/link';
-import { Anchor, Shield, ArrowLeft } from 'lucide-react';
+import { Shield, ArrowLeft } from 'lucide-react';
 import { getRecruitmentSettings, isSupabaseConfigured } from '@/lib/db';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { INITIAL_PROVINCES, INITIAL_SKILLS } from '@/lib/mock-data';
 import ApplicationForm from './ApplicationForm';
 import { LookupProvince, LookupSkill } from '@/types';
+import BrandLogo from '@/components/BrandLogo';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata = {
   title: 'Apply Online | Navy Reserve Recruitment System',
@@ -38,9 +41,7 @@ export default async function ApplyPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
           <div className="flex items-center space-x-3">
             <Link href="/" className="flex items-center space-x-3 group">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-navy-800 border-2 border-gold-400 flex items-center justify-center shadow-inner group-hover:rotate-12 transition-transform">
-                <Anchor className="w-5 h-5 sm:w-6 sm:h-6 text-gold-400" />
-              </div>
+              <BrandLogo className="h-10 w-10 rounded-full border-2 border-gold-400 bg-white shadow-inner sm:h-12 sm:w-12" />
               <div>
                 <div className="text-[10px] sm:text-xs uppercase tracking-widest text-gold-400 font-semibold">
                   Philippine Navy Reserve Force
