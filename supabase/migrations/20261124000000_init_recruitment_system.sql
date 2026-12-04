@@ -62,7 +62,7 @@ CREATE TABLE IF NOT EXISTS public.recruitment_settings (
     updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
 );
 
--- 4. Sequences & Function for Concurrency-Safe Applicant ID (NRR-YYYY-XXXX)
+-- 4. Sequences & Function for Concurrency-Safe Applicant ID (OAN-2027-XXXX)
 CREATE TABLE IF NOT EXISTS public.applicant_counter (
     year INT PRIMARY KEY,
     last_val INT NOT NULL DEFAULT 0
@@ -77,7 +77,7 @@ DECLARE
     current_yr INT;
     next_num INT;
 BEGIN
-    current_yr := EXTRACT(YEAR FROM CURRENT_DATE)::INT;
+    current_yr := 2027;
     
     INSERT INTO public.applicant_counter (year, last_val)
     VALUES (current_yr, 1)
@@ -85,7 +85,7 @@ BEGIN
     DO UPDATE SET last_val = public.applicant_counter.last_val + 1
     RETURNING last_val INTO next_num;
     
-    RETURN 'NRR-' || current_yr::TEXT || '-' || LPAD(next_num::TEXT, 4, '0');
+    RETURN 'OAN-' || current_yr::TEXT || '-' || LPAD(next_num::TEXT, 4, '0');
 END;
 $$;
 

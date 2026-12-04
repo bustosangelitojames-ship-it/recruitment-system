@@ -72,7 +72,7 @@ export async function submitApplicationAction(
       // Spam silently rejected
       return {
         success: true,
-        referenceNumber: 'NRR-2026-SPAM',
+        referenceNumber: 'OAN-2027-SPAM',
         message: 'Application received.',
       };
     }

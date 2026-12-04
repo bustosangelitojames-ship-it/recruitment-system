@@ -131,7 +131,7 @@ export async function createApplicantRecord({
   files?: Array<{ name: string; type: string; size: number; base64?: string }>;
   ipHash: string;
 }): Promise<{ applicant: Applicant; referenceNumber: string }> {
-  const currentYear = new Date().getFullYear();
+  const currentYear = 2027;
 
   if (isSupabaseConfigured()) {
     try {
@@ -146,8 +146,8 @@ export async function createApplicantRecord({
       }
       const referenceNumber =
         refError || !refNumData
-          ? `NRR-${currentYear}-${String(Math.floor(Math.random() * 9000) + 1000)}`
-          : (refNumData as string);
+          ? `OAN-${currentYear}-${String(Math.floor(Math.random() * 9000) + 1000)}`
+          : (refNumData as string).replace(/^NRR-\d{4}-/, `OAN-${currentYear}-`);
 
       // 1. Insert Applicant
       const { data: applicant, error: appError } = await supabase
@@ -242,7 +242,7 @@ export async function createApplicantRecord({
   // Memory store fallback
   memoryStore.counter += 1;
   const numStr = String(memoryStore.counter).padStart(4, '0');
-  const referenceNumber = `NRR-${currentYear}-${numStr}`;
+  const referenceNumber = `OAN-${currentYear}-${numStr}`;
 
   const newApplicant: Applicant = {
     ...applicantData,

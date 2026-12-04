@@ -234,7 +234,7 @@ export default function ApplicantsClient({
             <Search className="w-4 h-4 absolute left-3 top-2.5 text-slate-400" />
             <input
               type="text"
-              placeholder="Search by full name, NRR-XXXX, email, or profession..."
+              placeholder="Search by full name, OAN-2027-XXXX, email, or profession..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="w-full pl-9 pr-4 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-navy-900"

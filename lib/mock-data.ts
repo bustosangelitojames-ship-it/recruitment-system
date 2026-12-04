@@ -99,7 +99,7 @@ export const INITIAL_CRITERIA: LookupScreeningCriteria[] = [
 export const SEED_APPLICANTS: Applicant[] = [
   {
     id: 'app-001',
-    applicant_number: 'NRR-2026-0001',
+    applicant_number: 'OAN-2027-0001',
     date_applied: '2026-11-20T08:30:00Z',
     full_name: 'Antonio Juan Dela Cruz',
     contact_number: '09171234567',
@@ -120,7 +120,7 @@ export const SEED_APPLICANTS: Applicant[] = [
   },
   {
     id: 'app-002',
-    applicant_number: 'NRR-2026-0002',
+    applicant_number: 'OAN-2027-0002',
     date_applied: '2026-11-21T09:10:00Z',
     full_name: 'Katarina Mae Reyes',
     contact_number: '09189876543',
@@ -141,7 +141,7 @@ export const SEED_APPLICANTS: Applicant[] = [
   },
   {
     id: 'app-003',
-    applicant_number: 'NRR-2026-0003',
+    applicant_number: 'OAN-2027-0003',
     date_applied: '2026-11-22T10:45:00Z',
     full_name: 'Mark Gabriel Tan',
     contact_number: '09205551234',
@@ -162,7 +162,7 @@ export const SEED_APPLICANTS: Applicant[] = [
   },
   {
     id: 'app-004',
-    applicant_number: 'NRR-2026-0004',
+    applicant_number: 'OAN-2027-0004',
     date_applied: '2026-11-23T07:20:00Z',
     full_name: 'Elena Sofia Villanueva',
     contact_number: '09283334455',
@@ -183,7 +183,7 @@ export const SEED_APPLICANTS: Applicant[] = [
   },
   {
     id: 'app-005',
-    applicant_number: 'NRR-2026-0005',
+    applicant_number: 'OAN-2027-0005',
     date_applied: '2026-11-23T14:00:00Z',
     full_name: 'Joseph Ryan Soriano',
     contact_number: '09191112233',
@@ -204,7 +204,7 @@ export const SEED_APPLICANTS: Applicant[] = [
   },
   {
     id: 'app-006',
-    applicant_number: 'NRR-2026-0006',
+    applicant_number: 'OAN-2027-0006',
     date_applied: '2026-11-15T11:00:00Z',
     full_name: 'Danilo Jose Mercado',
     contact_number: '09177778899',
@@ -225,7 +225,7 @@ export const SEED_APPLICANTS: Applicant[] = [
   },
   {
     id: 'app-007',
-    applicant_number: 'NRR-2026-0007',
+    applicant_number: 'OAN-2027-0007',
     date_applied: '2026-11-10T15:30:00Z',
     full_name: 'Christian Paul Gomez',
     contact_number: '09224445566',
@@ -246,7 +246,7 @@ export const SEED_APPLICANTS: Applicant[] = [
   },
   {
     id: 'app-008',
-    applicant_number: 'NRR-2026-0008',
+    applicant_number: 'OAN-2027-0008',
     date_applied: '2026-11-05T09:00:00Z',
     full_name: 'Ramon Miguel Santos',
     contact_number: '09156667788',
