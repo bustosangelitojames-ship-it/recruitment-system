@@ -75,7 +75,7 @@ export default function ResetPasswordForm() {
       <div className="mb-6 text-center">
         <BrandLogo className="mx-auto mb-3 h-12 w-12 rounded-full border-2 border-gold-500 bg-white" />
         <h1 className="text-xl font-black text-navy-900">Set a new password</h1>
-        <p className="mt-1 text-xs text-slate-600">Navy Reserve Recruitment Tracker</p>
+        <p className="mt-1 text-xs text-slate-600">Recruitment & Selection Tracker</p>
       </div>
 
       {status === 'checking' && (

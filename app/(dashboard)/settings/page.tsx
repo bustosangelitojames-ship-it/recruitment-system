@@ -4,7 +4,7 @@ import SettingsClient from './SettingsClient';
 import { getCurrentStaffRole } from '@/lib/auth';
 
 export const metadata = {
-  title: 'Settings & QR Code | Navy Reserve Recruitment Tracker',
+  title: 'Settings & QR Code | Recruitment & Selection Tracker',
 };
 
 export default async function SettingsPage() {

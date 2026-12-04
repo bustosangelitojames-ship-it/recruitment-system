@@ -4,7 +4,7 @@ import CommunicationClient from './CommunicationClient';
 import { getCurrentStaffRole } from '@/lib/auth';
 
 export const metadata = {
-  title: 'Communication Log | Navy Reserve Recruitment Tracker',
+  title: 'Communication Log | Recruitment & Selection Tracker',
 };
 
 export default async function CommunicationPage() {

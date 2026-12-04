@@ -4,7 +4,7 @@ import InterviewsClient from './InterviewsClient';
 import { getCurrentStaffRole } from '@/lib/auth';
 
 export const metadata = {
-  title: 'Interview Tracker | Navy Reserve Recruitment Tracker',
+  title: 'Interview Tracker | Recruitment & Selection Tracker',
 };
 
 export default async function InterviewsPage() {

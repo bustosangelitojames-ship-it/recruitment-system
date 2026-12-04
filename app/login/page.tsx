@@ -223,7 +223,7 @@ export default function LoginPage() {
           122nd Naval Combat Support Squadron Reserve
         </div>
         <h2 className="text-xl sm:text-2xl font-black text-navy-900 tracking-tight px-2">
-          Navy Reserve Recruitment Tracker
+          Recruitment & Selection Tracker
         </h2>
         <p className="mt-1 text-xs text-slate-600">
           Authorized Military Personnel & Recruitment Board Portal

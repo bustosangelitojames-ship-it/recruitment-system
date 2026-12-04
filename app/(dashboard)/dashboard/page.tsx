@@ -4,7 +4,7 @@ import DashboardClient from './DashboardClient';
 import { getCurrentStaffRole } from '@/lib/auth';
 
 export const metadata = {
-  title: 'Dashboard | Navy Reserve Recruitment Tracker',
+  title: 'Dashboard | Recruitment & Selection Tracker',
 };
 
 export default async function DashboardPage() {

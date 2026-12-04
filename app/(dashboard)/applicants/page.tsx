@@ -11,7 +11,7 @@ import { isSupabaseConfigured } from '@/lib/db';
 import { getCurrentStaffRole } from '@/lib/auth';
 
 export const metadata = {
-  title: 'Applicants Registry | Navy Reserve Recruitment Tracker',
+  title: 'Applicants Registry | Recruitment & Selection Tracker',
 };
 
 export default async function ApplicantsPage() {

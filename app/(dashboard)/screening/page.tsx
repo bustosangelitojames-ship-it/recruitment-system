@@ -4,7 +4,7 @@ import ScreeningClient from './ScreeningClient';
 import { getCurrentStaffRole } from '@/lib/auth';
 
 export const metadata = {
-  title: 'Screening Module | Navy Reserve Recruitment Tracker',
+  title: 'Screening Module | Recruitment & Selection Tracker',
 };
 
 export default async function ScreeningPage() {

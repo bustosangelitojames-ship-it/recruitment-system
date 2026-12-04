@@ -171,7 +171,7 @@ export default function HomePage() {
               Recruitment Personnel & Board Members
             </div>
             <h4 className="text-lg sm:text-xl font-bold text-navy-900">
-              Navy Reserve Recruitment Tracker
+              Recruitment & Selection Tracker
             </h4>
             <p className="text-xs sm:text-sm text-slate-600 max-w-xl">
               Authorized personnel can access the master applicant registry, conduct screenings, schedule interview boards, record fitness evaluations, and monitor pipeline health.

@@ -4,7 +4,7 @@ import ApplicationsClient from './ApplicationsClient';
 import { getCurrentStaffRole } from '@/lib/auth';
 
 export const metadata = {
-  title: 'Raw Applications | Navy Reserve Recruitment Tracker',
+  title: 'Raw Applications | Recruitment & Selection Tracker',
 };
 
 export default async function ApplicationsPage() {
