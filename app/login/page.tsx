@@ -74,7 +74,7 @@ function LoginFormContent({ showDemoAccess }: { showDemoAccess: boolean }) {
   };
 
   return (
-    <div className="bg-white py-8 px-6 shadow-md rounded-xl border border-slate-200 sm:px-10">
+    <div className="bg-white py-6 sm:py-8 px-4 sm:px-10 shadow-md rounded-xl border border-slate-200">
       {error && (
         <div className="mb-5 p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700 flex items-start gap-2">
           <AlertCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
@@ -150,7 +150,7 @@ function LoginFormContent({ showDemoAccess }: { showDemoAccess: boolean }) {
           Quickly test the portal under different role-based permissions:
         </p>
 
-        <div className="grid grid-cols-2 gap-2 text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
           <button
             type="button"
             onClick={() => handleDemoLogin('admin')}
@@ -214,7 +214,7 @@ export default function LoginPage() {
     (!supabaseUrl || supabaseUrl.includes('placeholder'));
 
   return (
-    <div className="min-h-screen flex flex-col justify-center py-12 sm:px-6 lg:px-8 bg-slate-100">
+    <div className="min-h-screen flex flex-col justify-center py-6 sm:py-12 px-3 sm:px-6 lg:px-8 bg-slate-100">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
         <Link href="/" className="inline-flex items-center space-x-2.5 mb-3 group">
           <BrandLogo className="h-12 w-12 rounded-full border-2 border-gold-500 bg-white shadow" />
@@ -222,7 +222,7 @@ export default function LoginPage() {
         <div className="text-xs uppercase tracking-widest text-navy-800 font-bold">
           Armed Forces of the Philippines
         </div>
-        <h2 className="text-2xl font-black text-navy-900 tracking-tight">
+        <h2 className="text-xl sm:text-2xl font-black text-navy-900 tracking-tight px-2">
           Navy Reserve Recruitment Tracker
         </h2>
         <p className="mt-1 text-xs text-slate-600">
@@ -230,7 +230,7 @@ export default function LoginPage() {
         </p>
       </div>
 
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md px-4">
+      <div className="mt-6 sm:mt-8 sm:mx-auto sm:w-full sm:max-w-md px-1 sm:px-4">
         <Suspense fallback={<div className="bg-white p-8 rounded-xl shadow text-center text-sm text-slate-500">Loading portal...</div>}>
           <LoginFormContent showDemoAccess={showDemoAccess} />
         </Suspense>

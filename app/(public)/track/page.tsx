@@ -44,9 +44,9 @@ function TrackContent() {
   };
 
   return (
-    <div className="max-w-2xl mx-auto my-8 px-4">
+    <div className="max-w-2xl mx-auto my-4 sm:my-8 px-3 sm:px-4">
       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden mb-6">
-        <div className="bg-navy-900 border-b-2 border-gold-500 text-white p-6 sm:p-8">
+        <div className="bg-navy-900 border-b-2 border-gold-500 text-white p-4 sm:p-8">
           <div className="text-xs uppercase tracking-widest text-gold-400 font-bold flex items-center gap-1.5 mb-1">
             <Shield className="w-3.5 h-3.5 text-gold-400" />
             Applicant Status Verification
@@ -59,7 +59,7 @@ function TrackContent() {
           </p>
         </div>
 
-        <div className="p-6 sm:p-8">
+        <div className="p-4 sm:p-8">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -222,9 +222,9 @@ export default function TrackPage() {
     <div className="min-h-screen flex flex-col bg-slate-50">
       {/* Header */}
       <header className="bg-navy-900 border-b-2 border-gold-500 text-white sticky top-0 z-50 shadow-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-          <Link href="/" className="flex items-center space-x-3 group">
-            <BrandLogo className="h-10 w-10 rounded-full border-2 border-gold-400 bg-white shadow-inner" />
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-16 sm:h-20 py-2 sm:py-0 flex items-center justify-between gap-2">
+          <Link href="/" className="flex min-w-0 items-center space-x-2 sm:space-x-3 group">
+            <BrandLogo className="h-9 w-9 sm:h-10 sm:w-10 flex-shrink-0 rounded-full border-2 border-gold-400 bg-white shadow-inner" />
             <div>
               <div className="text-[10px] uppercase tracking-widest text-gold-400 font-semibold">
                 Philippine Navy Reserve Force
@@ -235,10 +235,10 @@ export default function TrackPage() {
             </div>
           </Link>
 
-          <div className="flex items-center space-x-3">
+          <div className="flex flex-shrink-0 items-center space-x-1 sm:space-x-3">
             <Link
               href="/apply"
-              className="text-xs font-semibold text-gold-400 hover:text-white px-3 py-1.5 rounded border border-gold-500/40 hover:bg-navy-800 transition-colors"
+              className="hidden sm:inline-flex text-xs font-semibold text-gold-400 hover:text-white px-3 py-1.5 rounded border border-gold-500/40 hover:bg-navy-800 transition-colors"
             >
               New Application
             </Link>

@@ -7,21 +7,21 @@ export default function HomePage() {
     <div className="min-h-screen flex flex-col bg-slate-50">
       {/* Official Navy Header Bar */}
       <header className="bg-navy-900 border-b-2 border-gold-500 text-white sticky top-0 z-50 shadow-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-          <div className="flex items-center space-x-3.5">
-            <BrandLogo className="h-12 w-12 rounded-full border-2 border-gold-400 bg-white shadow-inner" />
-            <div>
-              <div className="text-xs uppercase tracking-widest text-gold-400 font-semibold">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-16 sm:min-h-20 py-2 sm:py-3 flex items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center space-x-2 sm:space-x-3.5">
+            <BrandLogo className="h-10 w-10 sm:h-12 sm:w-12 flex-shrink-0 rounded-full border-2 border-gold-400 bg-white shadow-inner" />
+            <div className="min-w-0">
+              <div className="text-[9px] sm:text-xs uppercase leading-tight tracking-wider sm:tracking-widest text-gold-400 font-semibold line-clamp-2">
                 122nd Naval Combat Support Squadron Reserve
               </div>
-              <h1 className="text-lg sm:text-xl font-bold tracking-tight text-white flex items-center gap-2">
+              <h1 className="text-sm sm:text-xl font-bold tracking-tight text-white flex items-center gap-2">
                 12TH NGR, NFR-NL
               </h1>
-              <p className="text-xs text-slate-300">Recruitment & Selection  System</p>
+              <p className="hidden sm:block text-xs text-slate-300">Recruitment & Selection System</p>
             </div>
           </div>
 
-          <div className="flex items-center space-x-3">
+          <div className="flex flex-shrink-0 items-center space-x-1 sm:space-x-3">
             <Link
               href="/track"
               className="hidden sm:inline-flex items-center text-xs font-medium text-slate-200 hover:text-white px-3 py-1.5 rounded border border-navy-700 hover:border-gold-400/50 transition-colors"
@@ -30,7 +30,7 @@ export default function HomePage() {
             </Link>
             <Link
               href="/login"
-              className="inline-flex items-center text-xs font-semibold text-gold-400 hover:text-white px-3.5 py-1.5 rounded bg-navy-800 hover:bg-navy-700 border border-gold-500/40 transition-colors shadow-sm"
+              className="inline-flex items-center text-[10px] sm:text-xs font-semibold text-gold-400 hover:text-white px-2.5 sm:px-3.5 py-1.5 rounded bg-navy-800 hover:bg-navy-700 border border-gold-500/40 transition-colors shadow-sm"
             >
               <Lock className="w-3.5 h-3.5 mr-1.5 text-gold-400" />
               Staff Portal
@@ -72,7 +72,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-8 flex items-center justify-center gap-6 text-xs text-slate-400">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-slate-400">
             <span className="flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-gold-400" /> RA 10173 Privacy Protected
             </span>
@@ -87,7 +87,7 @@ export default function HomePage() {
       </section>
 
       {/* Official 6-Step Recruitment Process Flowchart */}
-      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-10 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <div className="text-xs uppercase tracking-widest text-navy-700 font-bold">Standard Operating Procedure</div>
           <h3 className="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1">
@@ -163,14 +163,14 @@ export default function HomePage() {
       </section>
 
       {/* Recruitment Team Portal Callout */}
-      <section className="bg-slate-100 border-y border-slate-200 py-12 px-4 sm:px-6 lg:px-8">
+      <section className="bg-slate-100 border-y border-slate-200 py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto bg-white rounded-xl border border-slate-200 p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-800 uppercase tracking-wider">
               <Lock className="w-3.5 h-3.5 text-gold-600" />
               Recruitment Personnel & Board Members
             </div>
-            <h4 className="text-xl font-bold text-navy-900">
+            <h4 className="text-lg sm:text-xl font-bold text-navy-900">
               Navy Reserve Recruitment Tracker
             </h4>
             <p className="text-xs sm:text-sm text-slate-600 max-w-xl">
@@ -179,7 +179,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/login"
-            className="whitespace-nowrap inline-flex items-center px-5 py-2.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm shadow transition-colors"
+            className="w-full sm:w-auto justify-center inline-flex items-center px-5 py-2.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm shadow transition-colors"
           >
             Access Tracker
             <ChevronRight className="w-4 h-4 ml-1.5" />

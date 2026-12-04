@@ -38,12 +38,12 @@ export default async function ApplyPage() {
     <div className="min-h-screen flex flex-col bg-slate-50">
       {/* Header */}
       <header className="bg-navy-900 border-b-2 border-gold-500 text-white sticky top-0 z-50 shadow-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-16 sm:h-20 py-2 sm:py-0 flex items-center justify-between gap-2">
           <div className="flex items-center space-x-3">
-            <Link href="/" className="flex items-center space-x-3 group">
-              <BrandLogo className="h-10 w-10 rounded-full border-2 border-gold-400 bg-white shadow-inner sm:h-12 sm:w-12" />
-              <div>
-                <div className="text-[10px] sm:text-xs uppercase tracking-widest text-gold-400 font-semibold">
+            <Link href="/" className="flex min-w-0 items-center space-x-2 sm:space-x-3 group">
+              <BrandLogo className="h-9 w-9 sm:h-12 sm:w-12 flex-shrink-0 rounded-full border-2 border-gold-400 bg-white shadow-inner" />
+              <div className="min-w-0">
+                <div className="text-[8px] sm:text-xs uppercase leading-tight tracking-wide sm:tracking-widest text-gold-400 font-semibold line-clamp-2">
                   Philippine Navy Reserve Force
                 </div>
                 <h1 className="text-sm sm:text-lg font-bold text-white tracking-tight">
@@ -53,16 +53,16 @@ export default async function ApplyPage() {
             </Link>
           </div>
 
-          <div className="flex items-center space-x-2 sm:space-x-4">
+          <div className="flex flex-shrink-0 items-center space-x-1 sm:space-x-4">
             <Link
               href="/track"
-              className="text-xs text-slate-200 hover:text-white px-3 py-1.5 rounded border border-navy-700 hover:border-gold-400/50 transition-colors"
+              className="hidden sm:inline-flex text-xs text-slate-200 hover:text-white px-3 py-1.5 rounded border border-navy-700 hover:border-gold-400/50 transition-colors"
             >
               Track Application
             </Link>
             <Link
               href="/"
-              className="inline-flex items-center text-xs text-gold-400 hover:text-gold-300 font-medium"
+              className="inline-flex flex-shrink-0 items-center text-[10px] sm:text-xs text-gold-400 hover:text-gold-300 font-medium px-1 sm:px-0"
             >
               <ArrowLeft className="w-3.5 h-3.5 mr-1" /> Home
             </Link>

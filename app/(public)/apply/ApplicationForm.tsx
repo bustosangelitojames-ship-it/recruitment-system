@@ -118,7 +118,7 @@ export default function ApplicationForm({
   // If recruitment is closed by Admin
   if (!isOpen) {
     return (
-      <div className="max-w-2xl mx-auto my-12 bg-white rounded-2xl border border-slate-200 p-8 sm:p-12 shadow-sm text-center">
+      <div className="max-w-2xl mx-auto my-6 sm:my-12 bg-white rounded-2xl border border-slate-200 p-4 sm:p-12 shadow-sm text-center">
         <div className="w-16 h-16 rounded-full bg-amber-50 border-2 border-amber-300 text-amber-600 flex items-center justify-center mx-auto mb-4">
           <Clock className="w-8 h-8" />
         </div>
@@ -395,7 +395,7 @@ export default function ApplicationForm({
   // 3-STEP APPLICATION WIZARD
   // -------------------------------------------------------------
   return (
-    <div className="max-w-2xl mx-auto my-8">
+    <div className="max-w-2xl mx-auto my-4 sm:my-8">
       {/* Progress Indicator */}
       <div className="mb-6 bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
         <div className="flex items-center justify-between text-xs font-semibold">
@@ -453,7 +453,7 @@ export default function ApplicationForm({
       {/* Main Card */}
       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         {/* Banner */}
-        <div className="bg-navy-900 text-white px-6 py-5 border-b-2 border-gold-500">
+        <div className="bg-navy-900 text-white px-4 sm:px-6 py-4 sm:py-5 border-b-2 border-gold-500">
           <div className="text-xs uppercase tracking-widest text-gold-400 font-bold flex items-center gap-1.5">
             <Shield className="w-3.5 h-3.5 text-gold-400" />
             Official Application Form
@@ -474,7 +474,7 @@ export default function ApplicationForm({
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-6">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-8 space-y-5 sm:space-y-6">
           {/* Honeypot Field (hidden) */}
           <div className="hidden" aria-hidden="true">
             <input
@@ -631,10 +631,10 @@ export default function ApplicationForm({
                   onClick={() => {
                     if (validateStep1()) setCurrentStep(2);
                   }}
-                  className="inline-flex items-center px-6 py-2.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs shadow transition-colors"
+                  className="w-full sm:w-auto justify-center inline-flex items-center px-5 sm:px-6 py-2.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs shadow transition-colors"
                 >
-                  Continue to Skills & Experience
-                  <ArrowRight className="w-4 h-4 ml-1.5" />
+                  <span className="text-center">Continue to Skills &amp; Experience</span>
+                  <ArrowRight className="w-4 h-4 ml-1.5 flex-shrink-0" />
                 </button>
               </div>
             </div>
@@ -795,11 +795,11 @@ export default function ApplicationForm({
               </div>
 
               {/* Step 2 Navigation Buttons */}
-              <div className="pt-4 flex items-center justify-between">
+              <div className="pt-4 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-0">
                 <button
                   type="button"
                   onClick={() => setCurrentStep(1)}
-                  className="inline-flex items-center px-4 py-2 rounded-lg border border-slate-300 text-slate-700 font-medium text-xs hover:bg-slate-50 transition-colors"
+                  className="w-full sm:w-auto justify-center inline-flex items-center px-4 py-2.5 rounded-lg border border-slate-300 text-slate-700 font-medium text-xs hover:bg-slate-50 transition-colors"
                 >
                   <ArrowLeft className="w-4 h-4 mr-1.5" /> Back
                 </button>
@@ -808,10 +808,10 @@ export default function ApplicationForm({
                   onClick={() => {
                     if (validateStep2()) setCurrentStep(3);
                   }}
-                  className="inline-flex items-center px-6 py-2.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs shadow transition-colors"
+                  className="w-full sm:w-auto justify-center inline-flex items-center px-5 sm:px-6 py-2.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs shadow transition-colors"
                 >
-                  Review Application
-                  <ArrowRight className="w-4 h-4 ml-1.5" />
+                  <span className="text-center">Review Application</span>
+                  <ArrowRight className="w-4 h-4 ml-1.5 flex-shrink-0" />
                 </button>
               </div>
             </div>
@@ -936,7 +936,7 @@ export default function ApplicationForm({
               </div>
 
               {/* Navigation & Submit */}
-              <div className="pt-4 flex items-center justify-between">
+              <div className="pt-4 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-0">
                 <button
                   type="button"
                   onClick={() => setCurrentStep(2)}
@@ -948,7 +948,7 @@ export default function ApplicationForm({
                 <button
                   type="submit"
                   disabled={isSubmitting || !privacyConsent}
-                  className="inline-flex items-center px-8 py-3 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm shadow-md transition-all transform hover:-translate-y-0.5 disabled:opacity-50 disabled:transform-none"
+                  className="w-full sm:w-auto justify-center inline-flex items-center px-5 sm:px-8 py-3 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm shadow-md transition-all transform hover:-translate-y-0.5 disabled:opacity-50 disabled:transform-none"
                 >
                   {isSubmitting ? 'Transmitting Application...' : 'Submit Application'}
                   <CheckCircle2 className="w-4 h-4 ml-2" />
