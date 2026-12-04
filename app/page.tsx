@@ -12,12 +12,12 @@ export default function HomePage() {
             <BrandLogo className="h-12 w-12 rounded-full border-2 border-gold-400 bg-white shadow-inner" />
             <div>
               <div className="text-xs uppercase tracking-widest text-gold-400 font-semibold">
-                Armed Forces of the Philippines
+                122nd Naval Combat Support Squadron Reserve
               </div>
               <h1 className="text-lg sm:text-xl font-bold tracking-tight text-white flex items-center gap-2">
-                Philippine Navy Reserve Force
+                12TH NGR, NFR-NL
               </h1>
-              <p className="text-xs text-slate-300">Recruitment & Endorsement System</p>
+              <p className="text-xs text-slate-300">Recruitment & Selection  System</p>
             </div>
           </div>
 
