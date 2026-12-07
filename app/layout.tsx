@@ -3,7 +3,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: 'Navy Reserve Recruitment System | Serve • Support • Strengthen',
-  description: 'Official online application and recruitment management system for the Philippine Navy Reserve Force.',
+  description: 'Official online application and recruitment management system for the 122ND NAVAL COMBAT SUPPORT SQUADRON RESERVE.',
 };
 
 export default function RootLayout({

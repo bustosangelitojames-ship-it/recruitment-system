@@ -1,7 +1,7 @@
 # Philippine Navy Reserve Recruitment System
 
 > **Serve • Support • Strengthen**  
-> Official online application portal and recruitment tracking system for the Philippine Navy Reserve Force (Naval Reserve Command).
+> Official online application portal and recruitment tracking system for the 122ND NAVAL COMBAT SUPPORT SQUADRON RESERVE (Naval Reserve Command).
 
 ---
 

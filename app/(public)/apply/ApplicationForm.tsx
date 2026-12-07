@@ -123,7 +123,7 @@ export default function ApplicationForm({
           <Clock className="w-8 h-8" />
         </div>
         <div className="text-xs font-bold uppercase tracking-widest text-navy-800 mb-1">
-          Philippine Navy Reserve Force
+          122ND NAVAL COMBAT SUPPORT SQUADRON RESERVE
         </div>
         <h2 className="text-2xl font-black text-navy-950 mb-3">
           Applications are Currently Closed
@@ -317,7 +317,7 @@ export default function ApplicationForm({
               <CheckCircle2 className="w-9 h-9" />
             </div>
             <div className="text-xs font-bold uppercase tracking-widest text-gold-400">
-              Philippine Navy Reserve Force
+              122ND NAVAL COMBAT SUPPORT SQUADRON RESERVE
             </div>
             <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white mt-1">
               Application Successfully Submitted
@@ -459,7 +459,7 @@ export default function ApplicationForm({
             Official Application Form
           </div>
           <h2 className="text-xl font-bold tracking-tight text-white mt-0.5">
-            Join the Philippine Navy Reserve Force
+            Join the 122ND NAVAL COMBAT SUPPORT SQUADRON RESERVE
           </h2>
           <p className="text-xs text-slate-300 mt-1">
             Fill out all required details accurately. Autosaved locally so your progress is never lost.
@@ -910,7 +910,7 @@ export default function ApplicationForm({
                   Data Privacy Consent (Republic Act No. 10173)
                 </div>
                 <p className="text-slate-600 text-[11px] leading-relaxed mb-3">
-                  The Philippine Navy Reserve Force collects and processes your personal data exclusively for recruitment evaluation, background verification, and official reserve roster administration. Your information is held under strict military confidentiality and will not be disclosed to unauthorized third parties.
+                  The 122ND NAVAL COMBAT SUPPORT SQUADRON RESERVE collects and processes your personal data exclusively for recruitment evaluation, background verification, and official reserve roster administration. Your information is held under strict military confidentiality and will not be disclosed to unauthorized third parties.
                 </p>
 
                 <label className="flex items-start gap-2.5 cursor-pointer pt-2 border-t border-amber-200/80">

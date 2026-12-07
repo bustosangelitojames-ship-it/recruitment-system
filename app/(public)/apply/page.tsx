@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic';
 
 export const metadata = {
   title: 'Apply Online | Navy Reserve Recruitment System',
-  description: 'Submit your online application for the Philippine Navy Reserve Force.',
+  description: 'Submit your online application for the 122ND NAVAL COMBAT SUPPORT SQUADRON RESERVE.',
 };
 
 export default async function ApplyPage() {
@@ -44,7 +44,7 @@ export default async function ApplyPage() {
               <BrandLogo className="h-9 w-9 sm:h-12 sm:w-12 flex-shrink-0 rounded-full border-2 border-gold-400 bg-white shadow-inner" />
               <div className="min-w-0">
                 <div className="text-[8px] sm:text-xs uppercase leading-tight tracking-wide sm:tracking-widest text-gold-400 font-semibold line-clamp-2">
-                  Philippine Navy Reserve Force
+                  122ND NAVAL COMBAT SUPPORT SQUADRON RESERVE
                 </div>
                 <h1 className="text-sm sm:text-lg font-bold text-white tracking-tight">
                   Online Recruitment Portal
@@ -82,7 +82,7 @@ export default async function ApplyPage() {
 
       {/* Footer */}
       <footer className="bg-slate-100 border-t border-slate-200 py-6 px-4 text-center text-xs text-slate-500">
-        <p>Republic of the Philippines • Armed Forces of the Philippines • Philippine Navy Reserve Force</p>
+        <p>Republic of the Philippines • Armed Forces of the Philippines • 122ND NAVAL COMBAT SUPPORT SQUADRON RESERVE</p>
         <p className="mt-1 text-[11px] text-slate-400">
           Compliant with Republic Act No. 10173 (Data Privacy Act of 2012).
         </p>

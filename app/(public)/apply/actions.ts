@@ -43,7 +43,7 @@ export async function submitApplicationAction(
       return {
         message:
           settings.announcement ||
-          'Online applications for the Philippine Navy Reserve Force are currently closed.',
+          'Online applications for the 122ND NAVAL COMBAT SUPPORT SQUADRON RESERVE are currently closed.',
       };
     }
 
@@ -212,7 +212,7 @@ export async function submitApplicationAction(
             to: email,
             subject: `[Navy Reserve] Application Received - ${referenceNumber}`,
             html: `
-              <h2>Philippine Navy Reserve Force</h2>
+              <h2>122ND NAVAL COMBAT SUPPORT SQUADRON RESERVE</h2>
               <p>Dear ${fullName},</p>
               <p>Your online application for the Philippine Navy Reserve has been successfully received.</p>
               <p><strong>Your Reference Number:</strong> ${referenceNumber}</p>

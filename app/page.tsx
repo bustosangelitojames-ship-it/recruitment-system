@@ -12,7 +12,7 @@ export default function HomePage() {
             <BrandLogo className="h-10 w-10 sm:h-12 sm:w-12 flex-shrink-0 rounded-full border-2 border-gold-400 bg-white shadow-inner" />
             <div className="min-w-0">
               <div className="text-[9px] sm:text-xs uppercase leading-tight tracking-wider sm:tracking-widest text-gold-400 font-semibold line-clamp-2">
-                122nd Naval Combat Support Squadron Reserve
+                122ND NAVAL COMBAT SUPPORT SQUADRON RESERVE
               </div>
               <h1 className="text-sm sm:text-xl font-bold tracking-tight text-white flex items-center gap-2">
                 12TH NGR, NFR-NL
@@ -53,7 +53,7 @@ export default function HomePage() {
             Serve • Support • Strengthen
           </h2>
           <p className="mt-4 text-base sm:text-xl text-slate-300 max-w-2xl mx-auto font-light leading-relaxed">
-            Answer the call of maritime service. The Philippine Navy Reserve Force welcomes civilian professionals, specialists, and patriotic citizens ready to defend and build our archipelagic nation.
+            Answer the call of maritime service. The 122ND NAVAL COMBAT SUPPORT SQUADRON RESERVE welcomes civilian professionals, specialists, and patriotic citizens ready to defend and build our archipelagic nation.
           </p>
 
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -192,7 +192,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center space-x-2">
             <Anchor className="w-4 h-4 text-gold-400" />
-            <span className="text-slate-200 font-semibold">Philippine Navy Reserve Force</span>
+            <span className="text-slate-200 font-semibold">122ND NAVAL COMBAT SUPPORT SQUADRON RESERVE</span>
             <span>• Naval Reserve Command</span>
           </div>
           <div>

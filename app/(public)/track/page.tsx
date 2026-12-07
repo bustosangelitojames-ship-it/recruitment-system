@@ -227,7 +227,7 @@ export default function TrackPage() {
             <BrandLogo className="h-9 w-9 sm:h-10 sm:w-10 flex-shrink-0 rounded-full border-2 border-gold-400 bg-white shadow-inner" />
             <div>
               <div className="text-[10px] uppercase tracking-widest text-gold-400 font-semibold">
-                Philippine Navy Reserve Force
+                122ND NAVAL COMBAT SUPPORT SQUADRON RESERVE
               </div>
               <h1 className="text-sm sm:text-base font-bold text-white tracking-tight">
                 Application Tracking
@@ -261,7 +261,7 @@ export default function TrackPage() {
 
       {/* Footer */}
       <footer className="bg-slate-100 border-t border-slate-200 py-6 px-4 text-center text-xs text-slate-500">
-        <p>Republic of the Philippines • Armed Forces of the Philippines • Philippine Navy Reserve Force</p>
+        <p>Republic of the Philippines • Armed Forces of the Philippines • 122ND NAVAL COMBAT SUPPORT SQUADRON RESERVE</p>
         <p className="mt-1 text-[11px] text-slate-400">
           Compliant with Republic Act No. 10173 (Data Privacy Act of 2012).
         </p>
