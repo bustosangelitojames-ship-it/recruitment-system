@@ -53,7 +53,7 @@ export default function HomePage() {
             Serve • Support • Strengthen
           </h2>
           <p className="mt-4 text-base sm:text-xl text-slate-300 max-w-2xl mx-auto font-light leading-relaxed">
-            Answer the call of maritime service. The 122ND NAVAL COMBAT SUPPORT SQUADRON RESERVE welcomes civilian professionals, specialists, and patriotic citizens ready to defend and build our archipelagic nation.
+            Do you have the heart of a volunteer? The 122nd Naval Combat Support Squadron Reserve welcomes professionals, specialists, students, and other individuals ready to serve our communities and strengthen the nation.
           </p>
 
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
