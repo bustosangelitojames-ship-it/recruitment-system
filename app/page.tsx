@@ -46,7 +46,7 @@ export default function HomePage() {
         <div className="relative max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-800/80 border border-gold-500/40 text-gold-300 text-xs font-semibold mb-6 uppercase tracking-wider">
             <Shield className="w-4 h-4 text-gold-400" />
-            Recruitment Cycle 2026 Active
+            Recruitment Cycle 2027 Active
           </div>
 
           <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
