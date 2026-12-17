@@ -11,6 +11,7 @@ function LoginFormContent({ showDemoAccess }: { showDemoAccess: boolean }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirectTo = searchParams.get('redirectTo') || '/dashboard';
+  const timedOut = searchParams.get('reason') === 'session_timeout';
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -75,6 +76,12 @@ function LoginFormContent({ showDemoAccess }: { showDemoAccess: boolean }) {
 
   return (
     <div className="bg-white py-6 sm:py-8 px-4 sm:px-10 shadow-md rounded-xl border border-slate-200">
+      {timedOut && (
+        <div className="mb-5 p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-800 flex items-start gap-2">
+          <AlertCircle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
+          <span>Your session expired after 10 minutes of inactivity. Please sign in again.</span>
+        </div>
+      )}
       {error && (
         <div className="mb-5 p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700 flex items-start gap-2">
           <AlertCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />

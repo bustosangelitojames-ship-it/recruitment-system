@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { UserRole } from '@/types';
 import Sidebar from '@/components/dashboard/Sidebar';
 import Header from '@/components/dashboard/Header';
+import { logoutStaff } from '@/app/login/actions';
 
 export default function DashboardShell({
   currentRole,
@@ -15,6 +16,44 @@ export default function DashboardShell({
   children: React.ReactNode;
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    const idleTimeoutMs = 10 * 60 * 1000;
+    const storageKey = 'nrr_last_activity';
+
+    const recordActivity = () => {
+      localStorage.setItem(storageKey, Date.now().toString());
+    };
+
+    recordActivity();
+    const events = ['mousemove', 'mousedown', 'keydown', 'touchstart', 'scroll'];
+    events.forEach((event) => window.addEventListener(event, recordActivity, { passive: true }));
+
+    const timer = window.setInterval(async () => {
+      const lastActivity = Number(localStorage.getItem(storageKey));
+      if (
+        Number.isFinite(lastActivity) &&
+        Date.now() - lastActivity >= idleTimeoutMs
+      ) {
+        window.clearInterval(timer);
+        await logoutStaff();
+        window.location.href = '/login?reason=session_timeout';
+      }
+    }, 15 * 1000);
+
+    const syncActivity = (event: StorageEvent) => {
+      if (event.key === storageKey && event.newValue) {
+        localStorage.setItem(storageKey, event.newValue);
+      }
+    };
+    window.addEventListener('storage', syncActivity);
+
+    return () => {
+      window.clearInterval(timer);
+      events.forEach((event) => window.removeEventListener(event, recordActivity));
+      window.removeEventListener('storage', syncActivity);
+    };
+  }, []);
 
   return (
     <div className="min-h-screen bg-slate-50 flex">

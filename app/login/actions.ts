@@ -24,21 +24,25 @@ export async function loginStaff({
 
     if (email.includes('admin') || email.includes('oic')) {
       cookies().set('nrr_demo_role', 'admin', { path: '/', httpOnly: true });
+      cookies().set('nrr_last_activity', Date.now().toString(), { path: '/', httpOnly: true });
       await recordAuthAuditEvent('LOGIN', { email, name: 'Demo Administrator' });
       return { url: redirectTo || '/dashboard' };
     }
     if (email.includes('screener') || email.includes('recruiter')) {
       cookies().set('nrr_demo_role', 'recruiter', { path: '/', httpOnly: true });
+      cookies().set('nrr_last_activity', Date.now().toString(), { path: '/', httpOnly: true });
       await recordAuthAuditEvent('LOGIN', { email, name: 'Demo Recruiter' });
       return { url: redirectTo || '/dashboard' };
     }
     if (email.includes('panel')) {
       cookies().set('nrr_demo_role', 'panel_member', { path: '/', httpOnly: true });
+      cookies().set('nrr_last_activity', Date.now().toString(), { path: '/', httpOnly: true });
       await recordAuthAuditEvent('LOGIN', { email, name: 'Demo Panel Member' });
       return { url: redirectTo || '/dashboard' };
     }
     // Default to admin for evaluation
     cookies().set('nrr_demo_role', 'admin', { path: '/', httpOnly: true });
+    cookies().set('nrr_last_activity', Date.now().toString(), { path: '/', httpOnly: true });
     await recordAuthAuditEvent('LOGIN', { email, name: 'Demo Administrator' });
     return { url: redirectTo || '/dashboard' };
   }
@@ -75,6 +79,7 @@ export async function loginStaff({
     }
 
     cookies().delete('nrr_demo_role');
+    cookies().set('nrr_last_activity', Date.now().toString(), { path: '/', httpOnly: true });
     await recordAuthAuditEvent('LOGIN', {
       id: data.user.id,
       email: data.user.email,
@@ -130,6 +135,11 @@ export async function setDemoRole(role: UserRole) {
     httpOnly: true,
     maxAge: 60 * 60 * 24 * 7, // 7 days
   });
+  cookies().set('nrr_last_activity', Date.now().toString(), {
+    path: '/',
+    httpOnly: true,
+  });
+  await recordAuthAuditEvent('LOGIN', { name: `Demo ${role.replace('_', ' ')}` });
   return { success: true };
 }
 
@@ -158,5 +168,6 @@ export async function logoutStaff() {
     await recordAuthAuditEvent('LOGOUT', { name: 'Demo Staff' });
   }
   cookies().delete('nrr_demo_role');
+  cookies().delete('nrr_last_activity');
   return { success: true };
 }
