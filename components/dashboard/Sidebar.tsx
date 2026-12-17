@@ -14,6 +14,7 @@ import {
   Shield,
   LogOut,
   X,
+  ClipboardList,
 } from 'lucide-react';
 import { UserRole } from '@/types';
 import { logoutStaff } from '@/app/login/actions';
@@ -47,7 +48,10 @@ export default function Sidebar({
     { label: 'Communication Log', href: '/communication', icon: MessageSquare },
     { label: 'Applications (Raw)', href: '/applications', icon: FileText },
     ...(currentRole === 'admin'
-      ? [{ label: 'Lists & Settings', href: '/settings', icon: Settings, adminOnly: true }]
+      ? [
+          { label: 'Lists & Settings', href: '/settings', icon: Settings, adminOnly: true },
+          { label: 'Audit Log Report', href: '/audit-log', icon: ClipboardList, adminOnly: true },
+        ]
       : []),
   ];
 

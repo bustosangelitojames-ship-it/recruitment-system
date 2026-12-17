@@ -1,5 +1,19 @@
 export type UserRole = 'admin' | 'recruiter' | 'panel_member' | 'viewer';
 
+export interface AuthAuditLog {
+  id: string;
+  event: 'LOGIN' | 'LOGOUT';
+  staff_id?: string | null;
+  staff_email?: string | null;
+  staff_name?: string | null;
+  ip_address?: string | null;
+  browser?: string | null;
+  device?: string | null;
+  location?: string | null;
+  user_agent?: string | null;
+  created_at: string;
+}
+
 export interface Profile {
   id: string;
   full_name: string;

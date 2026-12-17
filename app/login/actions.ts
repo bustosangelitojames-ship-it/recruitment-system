@@ -3,6 +3,7 @@
 import { cookies } from 'next/headers';
 import { createClient } from '@/lib/supabase/server';
 import { UserRole } from '@/types';
+import { recordAuthAuditEvent } from '@/lib/audit';
 
 export async function loginStaff({
   email,
@@ -23,18 +24,22 @@ export async function loginStaff({
 
     if (email.includes('admin') || email.includes('oic')) {
       cookies().set('nrr_demo_role', 'admin', { path: '/', httpOnly: true });
+      await recordAuthAuditEvent('LOGIN', { email, name: 'Demo Administrator' });
       return { url: redirectTo || '/dashboard' };
     }
     if (email.includes('screener') || email.includes('recruiter')) {
       cookies().set('nrr_demo_role', 'recruiter', { path: '/', httpOnly: true });
+      await recordAuthAuditEvent('LOGIN', { email, name: 'Demo Recruiter' });
       return { url: redirectTo || '/dashboard' };
     }
     if (email.includes('panel')) {
       cookies().set('nrr_demo_role', 'panel_member', { path: '/', httpOnly: true });
+      await recordAuthAuditEvent('LOGIN', { email, name: 'Demo Panel Member' });
       return { url: redirectTo || '/dashboard' };
     }
     // Default to admin for evaluation
     cookies().set('nrr_demo_role', 'admin', { path: '/', httpOnly: true });
+    await recordAuthAuditEvent('LOGIN', { email, name: 'Demo Administrator' });
     return { url: redirectTo || '/dashboard' };
   }
 
@@ -56,7 +61,7 @@ export async function loginStaff({
   if (data?.user) {
     const { data: profile, error: profileError } = await supabase
       .from('profiles')
-      .select('role')
+      .select('role, full_name')
       .eq('id', data.user.id)
       .single();
 
@@ -70,6 +75,11 @@ export async function loginStaff({
     }
 
     cookies().delete('nrr_demo_role');
+    await recordAuthAuditEvent('LOGIN', {
+      id: data.user.id,
+      email: data.user.email,
+      name: profile.full_name,
+    });
   }
 
   return { url: redirectTo || '/dashboard' };
@@ -127,7 +137,25 @@ export async function logoutStaff() {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   if (supabaseUrl && !supabaseUrl.includes('placeholder')) {
     const supabase = createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    let identity: { id?: string | null; email?: string | null; name?: string | null } = {
+      id: user?.id,
+      email: user?.email,
+    };
+    if (user) {
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('full_name')
+        .eq('id', user.id)
+        .maybeSingle();
+      identity = { ...identity, name: profile?.full_name };
+    }
+    await recordAuthAuditEvent('LOGOUT', identity);
     await supabase.auth.signOut();
+  } else {
+    await recordAuthAuditEvent('LOGOUT', { name: 'Demo Staff' });
   }
   cookies().delete('nrr_demo_role');
   return { success: true };
